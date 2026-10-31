@@ -16,7 +16,7 @@ frappe.pages['nest-home-gliphy'].on_page_load = function(wrapper) {
 		single_column: true
 	});
 
-	var BUILD_MARKER = 'v0.3.3-2026-10-31-phone-header';
+	var BUILD_MARKER = 'v0.3.4-2026-10-31-support-button';
 	console.log('Nest ERP home loaded:', BUILD_MARKER);
 
 	// Load page styles from the separate CSS file (keeps this JS well under the
@@ -68,6 +68,12 @@ var NH_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
 var NH_REFRESH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
 	+ ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
 	+ ' aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>';
+// Lucide "life-buoy", the same support button Fuse has on its home banner.
+var NH_SUPPORT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+	+ ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+	+ ' aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle>'
+	+ '<path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path>'
+	+ '<path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path></svg>';
 
 // The shipped icon set: Phosphor (fill weight, MIT), as SVG files under
 // public/images/icons/. A tile's `icon` field naming one of these gets the
@@ -229,6 +235,8 @@ class NestHomeGliphy {
 			'      </div>',
 			'      <img class="nh-header-nest" id="nh-header-nest" src="/assets/nest_home_gliphy/images/nesterp_logo.svg" alt="NestERP" title="NestERP" style="display:none;">',
 			'      <div class="nh-header-actions">',
+			// Shown only when Settings has a support link (render_header).
+			'        <button class="nh-hbtn" id="nh-support-btn" title="Log a support ticket" aria-label="Log a support ticket" style="display:none;">' + NH_SUPPORT + '</button>',
 			'        <button class="nh-hbtn" id="nh-home" title="Home" aria-label="Home">' + NH_HOME + '</button>',
 			'        <button class="nh-hbtn" id="nh-refresh" title="Refresh" aria-label="Refresh">' + NH_REFRESH + '</button>',
 			'      </div>',
@@ -294,6 +302,12 @@ class NestHomeGliphy {
 		// Header controls.
 		this.$main.on('click', '#nh-refresh', function() { me.refresh(); });
 		this.$main.on('click', '#nh-home', function() { frappe.set_route('nest-home-gliphy'); });
+		// A helpdesk page opens in its own tab so the desk stays where it was; an email opens the mail app.
+		this.$main.on('click', '#nh-support-btn', function() {
+			if (!me.support_href) return;
+			if (/^mailto:/i.test(me.support_href)) window.location.href = me.support_href;
+			else window.open(me.support_href, '_blank');
+		});
 
 		// List filter + sort (currently My Activities only) — client-side.
 		this.$main.on('input', '.nh-filter', function() {
@@ -374,6 +388,8 @@ class NestHomeGliphy {
 			$('#nh-support').attr('href', href).text('Contact support');
 			$('#nh-foot-sep').show();
 			$('#nh-support').show();
+			this.support_href = href;
+			$('#nh-support-btn').show();
 		}
 		var greet = ctx.greeting || ('Welcome back, ' + (ctx.user_fullname || '') + '.');
 		$('#nh-greeting').text(greet);
