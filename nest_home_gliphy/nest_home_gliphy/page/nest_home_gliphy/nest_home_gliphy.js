@@ -16,7 +16,7 @@ frappe.pages['nest-home-gliphy'].on_page_load = function(wrapper) {
 		single_column: true
 	});
 
-	var BUILD_MARKER = 'v0.3.0-2026-09-28-phosphor-icons';
+	var BUILD_MARKER = 'v0.3.2-2026-10-30-pwa';
 	console.log('Nest ERP home loaded:', BUILD_MARKER);
 
 	// Load page styles from the separate CSS file (keeps this JS well under the

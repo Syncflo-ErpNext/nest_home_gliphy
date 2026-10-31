@@ -132,6 +132,24 @@ frappe.provide("nest_home_gliphy");
 		return false;
 	}
 
+	// 3. Installable app (PWA). A phone's browser offers "Install app" when the page
+	//    links a manifest and a service worker covers the site. Installed, NestERP opens
+	//    full screen from its own icon. The worker never caches (see nest_home_gliphy/pwa.py).
+	function add_head(tag, attrs) {
+		var el = document.createElement(tag);
+		Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+		document.head.appendChild(el);
+	}
+	if (!document.querySelector('link[rel="manifest"]')) {
+		add_head("link", { rel: "manifest", href: "/assets/nest_home_gliphy/pwa/manifest.json" });
+		add_head("link", { rel: "apple-touch-icon", href: "/assets/nest_home_gliphy/pwa/apple-touch-icon.png" });
+		add_head("meta", { name: "theme-color", content: "#4a6580" });
+		add_head("meta", { name: "apple-mobile-web-app-capable", content: "yes" });
+	}
+	if ("serviceWorker" in navigator) {
+		navigator.serviceWorker.register("/nest-sw.js", { scope: "/" }).catch(function () { /* the desk works without it */ });
+	}
+
 	// Initial landing (router may already be settled by the time we run).
 	$(document).on("app_ready", function () {
 		redirect_if_home();

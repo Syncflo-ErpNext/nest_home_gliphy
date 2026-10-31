@@ -66,6 +66,9 @@ fixtures = [
 app_include_js  = ["nest_home_gliphy.bundle.js"]
 app_include_css = []
 
+# Installable app (PWA): serves the service worker at /nest-sw.js. See nest_home_gliphy.pwa.
+page_renderer = ["nest_home_gliphy.pwa.ServiceWorkerPage"]
+
 # ---------------------------------------------------------------------------
 # Permanent POS price safety-net.
 #
