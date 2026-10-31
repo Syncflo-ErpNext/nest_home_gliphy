@@ -153,6 +153,7 @@ html[data-theme="dark"] .nh-app {
   transition: background var(--t);
 }
 .nh-hbtn:hover { background: rgba(255,255,255,.22); }
+.nh-hbtn svg { width: 20px; height: 20px; }
 
 /* -- Band headings ------------------------------------------------------- */
 
@@ -381,7 +382,11 @@ html[data-theme="dark"] .nh-app {
   .nh-grid { grid-template-columns: 1fr; }
   .nh-tile--lg { grid-column: span 1; }
   .nh-bar { flex-direction: column; align-items: flex-start; }
+  /* In a column the 240px flex-basis became a height: a tall empty slab on phones. */
+  .nh-bar-left { flex: 0 0 auto; width: 100%; }
   .nh-bar-right { width: 100%; justify-content: space-between; }
+  /* Room to scroll the last tile clear of the assistant's mic button. */
+  .nh-app { padding-bottom: 96px; }
   .nh-clockwrap { text-align: left; }
 }
 

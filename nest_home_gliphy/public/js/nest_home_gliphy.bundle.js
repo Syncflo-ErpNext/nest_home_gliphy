@@ -143,9 +143,13 @@ frappe.provide("nest_home_gliphy");
 	if (!document.querySelector('link[rel="manifest"]')) {
 		add_head("link", { rel: "manifest", href: "/assets/nest_home_gliphy/pwa/manifest.json" });
 		add_head("link", { rel: "apple-touch-icon", href: "/assets/nest_home_gliphy/pwa/apple-touch-icon.png" });
-		add_head("meta", { name: "theme-color", content: "#4a6580" });
 		add_head("meta", { name: "apple-mobile-web-app-capable", content: "yes" });
 	}
+	// The desk ships its own blue theme-color and the first one wins, so recolour it:
+	// the phone's status bar then matches the app.
+	var theme = document.querySelector('meta[name="theme-color"]');
+	if (theme) theme.setAttribute("content", "#4a6580");
+	else add_head("meta", { name: "theme-color", content: "#4a6580" });
 	if ("serviceWorker" in navigator) {
 		navigator.serviceWorker.register("/nest-sw.js", { scope: "/" }).catch(function () { /* the desk works without it */ });
 	}

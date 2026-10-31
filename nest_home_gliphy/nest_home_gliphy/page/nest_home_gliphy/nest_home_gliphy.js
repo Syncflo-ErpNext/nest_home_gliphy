@@ -16,7 +16,7 @@ frappe.pages['nest-home-gliphy'].on_page_load = function(wrapper) {
 		single_column: true
 	});
 
-	var BUILD_MARKER = 'v0.3.2-2026-10-30-pwa';
+	var BUILD_MARKER = 'v0.3.3-2026-10-31-phone-header';
 	console.log('Nest ERP home loaded:', BUILD_MARKER);
 
 	// Load page styles from the separate CSS file (keeps this JS well under the
@@ -25,7 +25,8 @@ frappe.pages['nest-home-gliphy'].on_page_load = function(wrapper) {
 		var link = document.createElement('link');
 		link.id = 'nest-home-gliphy-stylesheet';
 		link.rel = 'stylesheet';
-		link.href = '/assets/nest_home_gliphy/css/nest_home_gliphy.css';
+		// Versioned: /assets is cached for a year, so a changed file needs a new URL.
+		link.href = '/assets/nest_home_gliphy/css/nest_home_gliphy.css?v=' + BUILD_MARKER;
 		document.head.appendChild(link);
 	}
 
@@ -59,6 +60,14 @@ var NH_TINTS = ['nh-t-primary', 'nh-t-teal', 'nh-t-amber'];
 var NH_CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
 	+ ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
 	+ ' aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>';
+
+// Header buttons. Font Awesome is not loaded in v16, so fa-home / fa-refresh drew nothing.
+var NH_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+	+ ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+	+ ' aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>';
+var NH_REFRESH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+	+ ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+	+ ' aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>';
 
 // The shipped icon set: Phosphor (fill weight, MIT), as SVG files under
 // public/images/icons/. A tile's `icon` field naming one of these gets the
@@ -220,8 +229,8 @@ class NestHomeGliphy {
 			'      </div>',
 			'      <img class="nh-header-nest" id="nh-header-nest" src="/assets/nest_home_gliphy/images/nesterp_logo.svg" alt="NestERP" title="NestERP" style="display:none;">',
 			'      <div class="nh-header-actions">',
-			'        <button class="nh-hbtn" id="nh-home" title="Home" aria-label="Home"><i class="fa fa-home"></i></button>',
-			'        <button class="nh-hbtn" id="nh-refresh" title="Refresh" aria-label="Refresh"><i class="fa fa-refresh"></i></button>',
+			'        <button class="nh-hbtn" id="nh-home" title="Home" aria-label="Home">' + NH_HOME + '</button>',
+			'        <button class="nh-hbtn" id="nh-refresh" title="Refresh" aria-label="Refresh">' + NH_REFRESH + '</button>',
 			'      </div>',
 			'    </div>',
 			'  </div>',
