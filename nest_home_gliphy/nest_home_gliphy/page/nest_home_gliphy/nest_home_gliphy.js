@@ -16,7 +16,7 @@ frappe.pages['nest-home-gliphy'].on_page_load = function(wrapper) {
 		single_column: true
 	});
 
-	var BUILD_MARKER = 'v0.3.4-2026-10-31-support-button';
+	var BUILD_MARKER = 'v0.3.5-2026-10-31-support-in-desk';
 	console.log('Nest ERP home loaded:', BUILD_MARKER);
 
 	// Load page styles from the separate CSS file (keeps this JS well under the
@@ -302,11 +302,14 @@ class NestHomeGliphy {
 		// Header controls.
 		this.$main.on('click', '#nh-refresh', function() { me.refresh(); });
 		this.$main.on('click', '#nh-home', function() { frappe.set_route('nest-home-gliphy'); });
-		// A helpdesk page opens in its own tab so the desk stays where it was; an email opens the mail app.
+		// A desk screen (the support ticket list) opens here; an email opens the mail app; any
+		// other page opens in its own tab so the desk stays where it was.
 		this.$main.on('click', '#nh-support-btn', function() {
-			if (!me.support_href) return;
-			if (/^mailto:/i.test(me.support_href)) window.location.href = me.support_href;
-			else window.open(me.support_href, '_blank');
+			var href = me.support_href;
+			if (!href) return;
+			if (/^mailto:/i.test(href)) window.location.href = href;
+			else if (/^\/(desk|app)\//.test(href)) frappe.set_route(href.replace(/^\/(desk|app)\//, '').split('/'));
+			else window.open(href, '_blank');
 		});
 
 		// List filter + sort (currently My Activities only) — client-side.
