@@ -16,7 +16,7 @@ frappe.pages['nest-home-gliphy'].on_page_load = function(wrapper) {
 		single_column: true
 	});
 
-	var BUILD_MARKER = 'v0.3.5-2026-10-31-support-in-desk';
+	var BUILD_MARKER = 'v0.3.6-2026-12-11-settings-cog';
 	console.log('Nest ERP home loaded:', BUILD_MARKER);
 
 	// Load page styles from the separate CSS file (keeps this JS well under the
@@ -68,6 +68,11 @@ var NH_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
 var NH_REFRESH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
 	+ ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
 	+ ' aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>';
+// Lucide "settings" (cog): opens the Settings screen.
+var NH_COG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+	+ ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+	+ ' aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>'
+	+ '<circle cx="12" cy="12" r="3"></circle></svg>';
 // Lucide "life-buoy", the same support button Fuse has on its home banner.
 var NH_SUPPORT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
 	+ ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
@@ -237,6 +242,8 @@ class NestHomeGliphy {
 			'      <div class="nh-header-actions">',
 			// Shown only when Settings has a support link (render_header).
 			'        <button class="nh-hbtn" id="nh-support-btn" title="Log a support ticket" aria-label="Log a support ticket" style="display:none;">' + NH_SUPPORT + '</button>',
+			// Shown only when an installed app adds a line to Settings (render_header).
+			'        <button class="nh-hbtn" id="nh-settings-btn" title="Settings" aria-label="Settings" style="display:none;">' + NH_COG + '</button>',
 			'        <button class="nh-hbtn" id="nh-home" title="Home" aria-label="Home">' + NH_HOME + '</button>',
 			'        <button class="nh-hbtn" id="nh-refresh" title="Refresh" aria-label="Refresh">' + NH_REFRESH + '</button>',
 			'      </div>',
@@ -302,6 +309,7 @@ class NestHomeGliphy {
 		// Header controls.
 		this.$main.on('click', '#nh-refresh', function() { me.refresh(); });
 		this.$main.on('click', '#nh-home', function() { frappe.set_route('nest-home-gliphy'); });
+		this.$main.on('click', '#nh-settings-btn', function() { window.location.href = '/settings'; });
 		// A desk screen (the support ticket list) opens here; an email opens the mail app; any
 		// other page opens in its own tab so the desk stays where it was.
 		this.$main.on('click', '#nh-support-btn', function() {
@@ -394,6 +402,7 @@ class NestHomeGliphy {
 			this.support_href = href;
 			$('#nh-support-btn').show();
 		}
+		if (ctx.has_settings) $('#nh-settings-btn').show();
 		var greet = ctx.greeting || ('Welcome back, ' + (ctx.user_fullname || '') + '.');
 		$('#nh-greeting').text(greet);
 

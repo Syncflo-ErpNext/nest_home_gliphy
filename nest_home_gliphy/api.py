@@ -306,6 +306,8 @@ def get_landing_context():
         "has_layout": layout is not None,
         "show_nest_credit": _show_nest_credit(s),
         "support_link": (getattr(s, "support_link", None) if s else None) or "",
+        # Cog to the Settings screen, only when an installed app adds a line to it.
+        "has_settings": bool(frappe.get_hooks("nest_settings")),
     }
 
 

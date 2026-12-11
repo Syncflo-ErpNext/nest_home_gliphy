@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#334155">
+<title>Settings</title>
+<link rel="stylesheet" href="/assets/nest_home_gliphy/vendor/phosphor/style.css">
+<style>
+:root { --bg: #f3f5f8; --surface: #fff; --ink: #1e293b; --ink-soft: #334155; --muted: #64748b;
+  --line: #e2e8f0; --field: #cbd5e1; }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+#app { max-width: 640px; margin: 0 auto; min-height: 100vh; }
+#hdr { position: sticky; top: 0; display: flex; align-items: center; gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+#hdr h1 { flex: 1; margin: 0; font-size: 20px; font-weight: 700; }
+.hdr-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px;
+  border: 1px solid var(--field); border-radius: 10px; background: var(--surface); color: var(--ink-soft);
+  font: inherit; font-size: 22px; text-decoration: none; cursor: pointer; }
+#body { padding: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 16px;
+  color: var(--ink); text-decoration: none; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row > .ph:first-child { font-size: 24px; color: var(--ink-soft); }
+.row-text { flex: 1; min-width: 0; }
+.row-text b { display: block; font-size: 16px; }
+.row-text span { color: var(--muted); }
+.row > .ph:last-child { font-size: 18px; color: var(--muted); }
+.empty { padding: 16px; color: var(--muted); }
+.hdr-btn:focus-visible, .row:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hdr">
+    <button id="hdr-back" class="hdr-btn" type="button" aria-label="Back"><i class="ph ph-arrow-left"></i></button>
+    <h1>Settings</h1>
+    <a class="hdr-btn" href="/" aria-label="Home"><i class="ph ph-house"></i></a>
+  </div>
+  <div id="body">
+    <div class="card">
+      {% for item in items %}
+      <a class="row" href="{{ item.route }}">
+        <i class="ph ph-{{ item.icon or 'gear-six' }}" aria-hidden="true"></i>
+        <div class="row-text"><b>{{ _(item.label) }}</b><span>{{ _(item.description or "") }}</span></div>
+        <i class="ph ph-caret-right" aria-hidden="true"></i>
+      </a>
+      {% else %}
+      <div class="empty">Nothing to set on this site yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById("hdr-back").addEventListener("click", function () {
+  if (history.length > 1) history.back();
+  else location.href = "/";
+});
+</script>
+</body>
+</html>
