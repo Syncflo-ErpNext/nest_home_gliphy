@@ -384,7 +384,8 @@ html[data-theme="dark"] .nh-app {
   .nh-bar { flex-direction: column; align-items: flex-start; }
   /* In a column the 240px flex-basis became a height: a tall empty slab on phones. */
   .nh-bar-left { flex: 0 0 auto; width: 100%; }
-  .nh-bar-right { width: 100%; justify-content: space-between; }
+  /* Wrap so four header buttons drop under the clock on a 360px phone. */
+  .nh-bar-right { width: 100%; justify-content: space-between; flex-wrap: wrap; }
   /* Room to scroll the last tile clear of the assistant's mic button. */
   .nh-app { padding-bottom: 96px; }
   .nh-clockwrap { text-align: left; }
